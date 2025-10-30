@@ -1,0 +1,71 @@
+﻿@model crud_practice.Models.Product
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/products.css" />
+}
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="d-flex justify-content-center align-items-center my-5">
+    <div class="card add-product-card shadow-lg border-0 rounded-4 p-5" style="max-width: 550px; width: 100%;">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <div class="icon-circle mx-auto mb-3"
+                 style="width: 70px; height: 70px; border-radius: 50%;
+                        background: linear-gradient(135deg, #ffc107, #ff8c00);
+                        display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-pencil-square text-white fs-2"></i>
+            </div>
+            <h2 class="fw-bold mb-2 text-warning">Edit Product</h2>
+            <p class="text-muted">Update the details of your product below.</p>
+        </div>
+
+        <!-- Form -->
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="ProductName" class="form-label fw-semibold">Product Name</label>
+                <input type="text" asp-for="ProductName" placeholder="Enter product name" class="form-control" />
+                <span asp-validation-for="ProductName" class="text-danger text-xs"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-semibold">Price ($)</label>
+                <input type="number" asp-for="Price" placeholder="Enter price" class="form-control" step="0.01" />
+                <span asp-validation-for="Price" class="text-danger text-xs"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Quality" class="form-label fw-semibold">Quality</label>
+                <select asp-for="Quality" class="form-select">
+                    <option value="">Select quality</option>
+                    <option value="High" selected="@(Model.Quality == "High")">High ⭐</option>
+                    <option value="Medium" selected="@(Model.Quality == "Medium")">Medium ⚡</option>
+                    <option value="Low" selected="@(Model.Quality == "Low")">Low 🛠️</option>
+                </select>
+                <span asp-validation-for="Quality" class="text-danger text-xs"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Quantity" class="form-label fw-semibold">Quantity</label>
+                <input type="number" asp-for="Quantity" placeholder="Enter quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger text-xs"></span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between align-items-center">
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Go Back
+                </a>
+
+                <button class="btn btn-warning px-4 fw-semibold text-dark">
+                    <i class="bi bi-pencil-square me-1"></i> Update Product
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
